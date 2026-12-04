@@ -97,6 +97,9 @@ img{max-width:100%}
 .cal-btn:hover{background:#121212;color:#F3EFE7}
 .cal-btn:hover img{filter:invert(1)}
 .mono img{margin:0 -.11em 0 -.06em!important}
+.fun-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);align-items:start}
+.fun-card .zoomwrap{flex:none}
+@media (max-width: 900px){.fun-strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}.fun-card{scroll-snap-align:start}}
 .zoomwrap{overflow:hidden;display:block;min-width:0}
 .zoomwrap > img{display:block;width:100%!important;height:100%!important;transition:transform 1s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .zoomwrap:hover > img{transform:scale(1.04)}
@@ -281,29 +284,19 @@ img{max-width:100%}
 
 
 <section id="travel" style="background: #FBFAF6; color: #121212;">
-<div style="padding: clamp(56px, 7vw, 100px) clamp(20px, 4vw, 56px) clamp(72px, 9vw, 120px); display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: stretch;">
-<div style="display: flex; flex-direction: column; gap: 22px;">
+<div style="padding: clamp(56px, 7vw, 100px) clamp(20px, 4vw, 56px) clamp(64px, 8vw, 110px); display: flex; flex-direction: column; gap: clamp(36px, 5vw, 64px);">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px 56px; align-items: end;">
+<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #5E6440;">Travel</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(44px, 6vw, 88px); line-height: 0.98;">Make a trip of it</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #2B2B2B;">Since you'll be traveling all the way to Sicily, we hope you'll consider extending your stay to explore more of the island before or after the wedding.</p>
-<div class="vw-flag" style="position: relative; min-width: 0; margin-top: 8px;"><img src="images/cliff-catamaran.jpg" alt="A catamaran below a sheer layered cliff on deep blue water" style="width: 100%; height: clamp(420px, 38vw, 560px); object-fit: cover; object-position: 50% 64%;"></div>
 </div>
-<div style="display: flex; flex-direction: column; justify-content: space-between; gap: 0; padding-top: clamp(133px, 10vw, 144px);" class="travel-details">
-<div style="display: flex; flex-direction: column; gap: 10px; padding: 26px 0; border-top: 1px solid #121212;">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Getting to Salina from Catania Airport</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.65;">It's about a 1 hour 45 minute drive to Milazzo, followed by a Liberty Lines hydrofoil to Salina that takes around 1 hour 40 minutes. A helicopter is also an option.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #2B2B2B; max-width: 560px;">Since you'll be traveling all the way to Sicily, we hope you'll consider extending your stay to explore more of the island before or after the wedding. A few of our favorite island moments:</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; padding: 26px 0; border-top: 1px solid #B9B1A3;">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Getting to Salina from Palermo Airport</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.65;">The port is about a 30-minute drive, and the direct Liberty Lines hydrofoil to Salina takes approximately 3 hours 15 minutes. A helicopter is not an option.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 26px 0; border-top: 1px solid #B9B1A3; border-bottom: 1px solid #121212;">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Suggested routes</p>
-<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; line-height: 1.3;">Taormina / Mount Etna → Salina</p>
-<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; line-height: 1.3;">Syracuse &amp; Ortigia → Noto → Salina</p>
-<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; line-height: 1.3;">Palermo → Mondello Beach → Cefalù → Salina</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">These routes work particularly well if you have at least 3–5 days before or after the wedding.</p>
-</div>
+<div class="fun-strip"><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-granita.jpg" alt="Granita and brioche on a café table" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 55%; display: block;"><figcaption style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.25; color: #2B2B2B;">Granita &amp; brioche for breakfast</figcaption></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-beach.jpg" alt="Catherine in a sun hat by the sea" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 28% 50%; display: block;"><figcaption style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.25; color: #2B2B2B;">A swim in impossibly clear water</figcaption></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-pergola.jpg" alt="Greg at a lunch table under a pergola" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 45% 55%; display: block;"><figcaption style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.25; color: #2B2B2B;">Long lunches in the shade</figcaption></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-vineyard-path.jpg" alt="A path between cypresses and vines" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 55%; display: block;"><figcaption style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.25; color: #2B2B2B;">Wandering through the vineyards</figcaption></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-snails.jpg" alt="Two snail sculptures kissing at the edge of a pool" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 80%; display: block;"><figcaption style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.25; color: #2B2B2B;">Lazy afternoons by the pool</figcaption></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-villa.jpg" alt="A dog asleep in a villa courtyard" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 55% 70%; display: block;"><figcaption style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.25; color: #2B2B2B;">A siesta, like the locals</figcaption></figure></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px clamp(32px, 4vw, 56px);">
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid #121212; min-width: 0;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Getting to Salina from Catania Airport</p><p style="margin: 0; font-size: 16px; line-height: 1.65;">It&#39;s about a 1 hour 45 minute drive to Milazzo, followed by a Liberty Lines hydrofoil to Salina that takes around 1 hour 40 minutes. A helicopter is also an option.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid #121212; min-width: 0;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Getting to Salina from Palermo Airport</p><p style="margin: 0; font-size: 16px; line-height: 1.65;">The port is about a 30-minute drive, and the direct Liberty Lines hydrofoil to Salina takes approximately 3 hours 15 minutes. A helicopter is not an option.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid #121212; min-width: 0;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Suggested routes</p><p style="margin: 0; font-family: &#39;Cormorant Garamond&#39;, Georgia, serif; font-size: 22px; line-height: 1.35;">Taormina / Mount Etna → Salina<br>Syracuse &amp; Ortigia → Noto → Salina<br>Palermo → Mondello Beach → Cefalù → Salina</p><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #2B2B2B;">These routes work particularly well if you have at least 3–5 days before or after the wedding.</p></div>
 </div>
 </div>
 <div style="padding: 0 clamp(20px, 4vw, 56px) clamp(80px, 9vw, 130px);">
