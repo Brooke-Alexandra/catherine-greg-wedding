@@ -77,6 +77,8 @@ img{max-width:100%}
   section[aria-label="Island life"] > div > div{grid-area:auto!important}
   section[aria-label="Island life"] > div > img:first-child{grid-column:1 / -1!important}
   header#top h1{white-space:normal}
+  .m-hide,.zoomwrap:has(> .m-hide){display:none!important}
+  #stay img[src="images/signum-pool.jpg"]{grid-column:1 / -1!important}
 }
 
 .nav-mobile{display:none}
@@ -233,8 +235,8 @@ img{max-width:100%}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: center;">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
 <img src="images/signum-pool.jpg" alt="Hotel Signum's pool, umbrellas and ochre walls" style="grid-column: span 2; width: 100%; height: 290px; object-fit: cover; object-position: 50% 35%;">
-<img src="images/room-new.jpg" alt="A private room terrace with a bistro table under a lemon tree, doors open to the bedroom" style="width: 100%; height: 340px; object-fit: cover; object-position: 60% 50%;">
-<img src="images/signum-reading-room.jpg" alt="Hotel Signum reading room with botanical prints and a majolica tile floor" style="width: 100%; height: 340px; object-fit: cover; object-position: 50% 92%;">
+<img class="m-hide" src="images/room-new.jpg" alt="A private room terrace with a bistro table under a lemon tree, doors open to the bedroom" style="width: 100%; height: 340px; object-fit: cover; object-position: 60% 50%;">
+<img class="m-hide" src="images/signum-reading-room.jpg" alt="Hotel Signum reading room with botanical prints and a majolica tile floor" style="width: 100%; height: 340px; object-fit: cover; object-position: 50% 92%;">
 </div>
 <div style="display: flex; flex-direction: column; gap: 46px;">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;">Where to Stay</p>
@@ -255,11 +257,11 @@ img{max-width:100%}
 <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 300px 300px; gap: 12px;">
 <div style="position: relative; min-width: 0; grid-area: 1 / 1 / 2 / 4;"><img src="images/own-granita-brioche.jpg" alt="Granita with whipped cream and a brioche for breakfast" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block;"></div>
 <div style="position: relative; min-width: 0; grid-area: 1 / 4 / 2 / 7;"><img src="images/own-vineyard-path.jpg" alt="A dirt path between cypress trees and vineyard rows" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block;"></div>
-<div style="position: relative; min-width: 0; grid-area: 1 / 7 / 2 / 10;"><img src="images/unsplash-orange-tree.jpg" alt="Oranges on a branch against a blue sky" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block;"></div>
+<div class="m-hide" style="position: relative; min-width: 0; grid-area: 1 / 7 / 2 / 10;"><img src="images/unsplash-orange-tree.jpg" alt="Oranges on a branch against a blue sky" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block;"></div>
 <div style="position: relative; min-width: 0; grid-area: 2 / 7 / 3 / 10;"><img src="images/own-pool-toes.jpg" alt="Toes at the edge of a turquoise pool" style="width: 100%; height: 100%; object-fit: cover; object-position: 45% 95%; display: block;"></div>
 <div style="position: relative; min-width: 0; grid-area: 1 / 10 / 3 / 13;"><img src="images/own-wine-terrace.jpg" alt="A bottle of white wine and bread on a seaside terrace table" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block;"></div>
-<div style="position: relative; min-width: 0; grid-area: 2 / 1 / 3 / 4;"><img src="images/unsplash-pool-arch.jpg" alt="A pool and white umbrellas seen through an ochre arch" style="width: 100%; height: 100%; object-fit: cover; object-position: 30% 55%; display: block;"></div>
-<div style="position: relative; min-width: 0; grid-area: 2 / 4 / 3 / 7;"><img src="images/unsplash-ceramica-shop.jpg" alt="A ceramics shop doorway hung with painted plates and suns" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; display: block;"></div>
+<div class="m-hide" style="position: relative; min-width: 0; grid-area: 2 / 1 / 3 / 4;"><img src="images/unsplash-pool-arch.jpg" alt="A pool and white umbrellas seen through an ochre arch" style="width: 100%; height: 100%; object-fit: cover; object-position: 30% 55%; display: block;"></div>
+<div class="m-hide" style="position: relative; min-width: 0; grid-area: 2 / 4 / 3 / 7;"><img src="images/unsplash-ceramica-shop.jpg" alt="A ceramics shop doorway hung with painted plates and suns" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; display: block;"></div>
 </div>
 </section>
 
