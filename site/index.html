@@ -100,6 +100,8 @@ img{max-width:100%}
 .fun-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);align-items:start}
 .fun-card .zoomwrap{flex:none}
 @media (max-width: 900px){.fun-strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}.fun-card{scroll-snap-align:start}}
+.fun-dots{display:none}
+@media (max-width: 900px){.fun-dots{display:flex;justify-content:center;gap:8px;margin-top:-18px}.fun-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#CFC6B6;cursor:pointer;transition:background-color .2s,transform .2s}.fun-dots button.on{background:#121212;transform:scale(1.25)}}
 .zoomwrap{overflow:hidden;display:block;min-width:0}
 .zoomwrap > img{display:block;width:100%!important;height:100%!important;transition:transform 1s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .zoomwrap:hover > img{transform:scale(1.04)}
@@ -293,6 +295,7 @@ img{max-width:100%}
 <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #2B2B2B; max-width: 560px;">Since you'll be traveling all the way to Sicily, we hope you'll consider extending your stay to explore more of the island before or after the wedding.</p>
 </div>
 <div class="fun-strip"><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-granita.jpg" alt="Granita and brioche on a café table" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 55%; display: block;"></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-beach.jpg" alt="Catherine in a sun hat by the sea" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 28% 50%; display: block;"></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-pergola.jpg" alt="Greg at a lunch table under a pergola" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 45% 55%; display: block;"></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-vineyard-path.jpg" alt="A path between cypresses and vines" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 55%; display: block;"></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-snails.jpg" alt="Two snail sculptures kissing at the edge of a pool" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 80%; display: block;"></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-villa.jpg" alt="A dog asleep in a villa courtyard" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 55% 70%; display: block;"></figure></div>
+<div class="fun-dots" aria-hidden="true"></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px clamp(32px, 4vw, 56px);">
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid #121212; min-width: 0;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Getting to Salina from Catania Airport</p><p style="margin: 0; font-size: 16px; line-height: 1.65;">It&#39;s about a 1 hour 45 minute drive to Milazzo, followed by a Liberty Lines hydrofoil to Salina that takes around 1 hour 40 minutes. A helicopter is also an option.</p></div>
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid #121212; min-width: 0;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Getting to Salina from Palermo Airport</p><p style="margin: 0; font-size: 16px; line-height: 1.65;">The port is about a 30-minute drive, and the direct Liberty Lines hydrofoil to Salina takes approximately 3 hours 15 minutes. A helicopter is not an option.</p></div>
@@ -472,6 +475,17 @@ img{max-width:100%}
   close.addEventListener('click',function(){set(false)});
   menu.querySelectorAll('.site-menu-links a').forEach(function(a){a.addEventListener('click',function(){menu.hidden=true;open.setAttribute('aria-expanded',false);document.documentElement.style.overflow='';});});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)set(false)});
+})();
+</script>
+<script>
+(function(){
+  var strip=document.querySelector('.fun-strip'),dots=document.querySelector('.fun-dots');
+  if(!strip||!dots)return;
+  var cards=[].slice.call(strip.querySelectorAll('.fun-card'));
+  cards.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.tabIndex=-1;b.addEventListener('click',function(){strip.scrollTo({left:c.offsetLeft-strip.offsetLeft,behavior:'smooth'})});dots.appendChild(b)});
+  var btns=dots.children;
+  function update(){var max=strip.scrollWidth-strip.clientWidth;var i=max>0?Math.round(strip.scrollLeft/max*(cards.length-1)):0;for(var k=0;k<btns.length;k++)btns[k].className=k===i?'on':''}
+  strip.addEventListener('scroll',update,{passive:true});update();
 })();
 </script>
 </body>
