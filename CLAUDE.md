@@ -11,7 +11,7 @@ Read this first in any session that touches this repo.
 
 ## Hard rules
 - Never mention Claude, AI, Anthropic or claude.ai anywhere in the published site (copy, code, comments, alt text, meta tags). The client must not see that the site was built with AI. Repo commits authored as Claude are fine (Brooke, Nov 15): the repo is private.
-- Keep `<meta name="robots" content="noindex, nofollow">` until Brooke says the site is final.
+- Keep `<meta name="robots" content="noindex, nofollow">` permanently (Brooke, Dec 4): keeps the couple's names, phone and photos out of search results.
 - Repo is private: it contains the couple's photos and phone number. Never make it public.
 - Passwords and API keys never go in the repo or the chat.
 
