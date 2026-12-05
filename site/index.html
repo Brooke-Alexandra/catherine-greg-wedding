@@ -103,6 +103,17 @@ img{max-width:100%}
 .fun-dots{display:none}
 @media (max-width: 900px){.fun-dots{display:flex;justify-content:center;gap:8px;margin-top:-18px}.fun-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#CFC6B6;cursor:pointer;transition:background-color .2s,transform .2s}.fun-dots button.on{background:#121212;transform:scale(1.25)}}
 @media (min-width: 761px){#stay img[src="images/hero-signum-pool.jpg"]{height:420px!important;object-position:50% 30%!important}#stay .zoomwrap:has(> img[src="images/hero-signum-pool.jpg"]){height:420px!important}#stay img.m-hide{height:230px!important}#stay .zoomwrap:has(> img.m-hide){height:230px!important}}
+.qa-list{align-self:start;border-bottom:1px solid #121212}
+.qa-item{border-top:1px solid #121212}
+.qa-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;line-height:1.25}
+.qa-item summary::-webkit-details-marker{display:none}
+.qa-item summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(#121212,#121212) center/100% 1px no-repeat,linear-gradient(#121212,#121212) center/1px 100% no-repeat;transition:transform .25s ease}
+.qa-item[open] summary::after{background:linear-gradient(#121212,#121212) center/100% 1px no-repeat;transform:rotate(180deg)}
+.qa-item summary:hover{color:#5E6440}
+.qa-item summary:focus-visible{outline:2px solid #5E6440;outline-offset:4px}
+.qa-a{padding:0 32px 22px 0;font-size:15px;line-height:1.65;color:#2B2B2B}
+.qa-a a{color:inherit}
+@media (max-width: 760px){.qa-photo{height:300px!important}}
 .zoomwrap{overflow:hidden;display:block;min-width:0}
 .zoomwrap > img{display:block;width:100%!important;height:100%!important;transition:transform 1s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .zoomwrap:hover > img{transform:scale(1.04)}
@@ -333,18 +344,17 @@ img{max-width:100%}
 <div style="display: flex; flex-direction: column; gap: 14px;">
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(44px, 6vw, 88px); line-height: 1;">Q <img src="images/gpp-amp.svg" alt="&amp;" style="height: 0.68em; width: auto; vertical-align: -0.02em;"> A</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.6;">If you have any questions, please check our Q &amp; A section first!</p>
-<div style="position: relative; min-width: 0; max-width: 440px; margin-top: 12px;"><img src="images/unsplash-bell-tower.jpg" alt="A honey-stone baroque bell tower against a blue sky" style="width: 100%; height: 520px; object-fit: cover; object-position: 40% 35%;"></div>
+<div style="position: relative; min-width: 0; max-width: 440px; margin-top: 12px;"><img class="qa-photo" src="images/unsplash-bell-tower.jpg" alt="A honey-stone baroque bell tower against a blue sky" style="width: 100%; height: 520px; object-fit: cover; object-position: 40% 35%;"></div>
 </div>
-<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px; align-content: space-between; padding-top: 28px;">
-<div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">What's the RSVP deadline?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">Please RSVP by January 7th so we can get an accurate headcount.</dd></div>
-<div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">Can I bring a date?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">Check your invitation to see if you have a plus one.</dd></div>
-<div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">Are kids welcome?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">We love your little ones, but all wedding events will be adults-only. Thank you for understanding!</dd></div>
-<div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">What's the dress code?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">See our Schedule for dress code info.</dd></div>
-
-<div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">What's the weather like?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">Welcome to Sicily! You can expect warm, sunny days—usually between 82–93°F—and comfortable evenings. Light linen clothes are definitely recommended.</dd></div>
-<div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">Is the wedding indoors or outdoors?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">All activities will be outdoors.</dd></div>
-<div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">Who can I reach out to if I have questions?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">If you have any questions, please reach out to Catherine at <a href="tel:+13102831947" style="color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;">+1 310-283-1947</a>.</dd></div>
-</dl>
+<div class="qa-list">
+<details class="qa-item"><summary>What's the RSVP deadline?</summary><div class="qa-a">Please RSVP by January 7th so we can get an accurate headcount.</div></details>
+<details class="qa-item"><summary>Can I bring a date?</summary><div class="qa-a">Check your invitation to see if you have a plus one.</div></details>
+<details class="qa-item"><summary>Are kids welcome?</summary><div class="qa-a">We love your little ones, but all wedding events will be adults-only. Thank you for understanding!</div></details>
+<details class="qa-item"><summary>What's the dress code?</summary><div class="qa-a">See our Schedule for dress code info.</div></details>
+<details class="qa-item"><summary>What's the weather like?</summary><div class="qa-a">Welcome to Sicily! You can expect warm, sunny days—usually between 82–93°F—and comfortable evenings. Light linen clothes are definitely recommended.</div></details>
+<details class="qa-item"><summary>Is the wedding indoors or outdoors?</summary><div class="qa-a">All activities will be outdoors.</div></details>
+<details class="qa-item"><summary>Who can I reach out to if I have questions?</summary><div class="qa-a">If you have any questions, please reach out to Catherine at <a href="tel:+13102831947" style="color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;">+1 310-283-1947</a>.</div></details>
+</div>
 </div>
 </section>
 
