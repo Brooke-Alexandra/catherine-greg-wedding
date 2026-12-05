@@ -42,7 +42,7 @@
 #rsvp-thanks[hidden],#rsvp-guest[hidden]{display:none!important}
 
 
-@media (max-width: 700px){header#top.st .st-row{margin-top:20px!important;grid-template-columns:1fr 1fr!important}header#top.st .st-row img:nth-child(2){grid-column:1 / -1;grid-row:1;aspect-ratio:4 / 5!important}header#top.st .st-row img{margin-top:0!important}header#top.st .st-row img:nth-child(2){height:auto!important;min-height:0!important}header#top.st .st-meta{padding-bottom:0!important;text-align:left!important}header#top.st-center .st-meta{flex-direction:column;align-items:center}header#top.st .sep{display:none}}
+@media (max-width: 700px){header#top.st .st-row{margin-top:20px!important;grid-template-columns:1fr!important}header#top.st .st-row img{grid-column:1 / -1!important;aspect-ratio:4 / 5!important;height:auto!important;object-position:75% 45%!important}header#top.st .st-row img{margin-top:0!important}header#top.st .st-row img:nth-child(2){height:auto!important;min-height:0!important}header#top.st .st-meta{padding-bottom:0!important;text-align:left!important}header#top.st-center .st-meta{flex-direction:column;align-items:center}header#top.st .sep{display:none}}
 </style>
 </head>
 <body>
@@ -77,6 +77,9 @@ img{max-width:100%}
   section[aria-label="Island life"] > div > div{grid-area:auto!important}
   section[aria-label="Island life"] > div > img:first-child{grid-column:1 / -1!important}
   header#top h1{white-space:normal}
+  .m-hide,.zoomwrap:has(> .m-hide){display:none!important}
+  .wel-pair{grid-template-columns:1fr!important}
+  #stay img[src="images/hero-signum-pool.jpg"]{grid-column:1 / -1!important}
 }
 
 .nav-mobile{display:none}
@@ -94,6 +97,12 @@ img{max-width:100%}
 .cal-btn:hover{background:#121212;color:#F3EFE7}
 .cal-btn:hover img{filter:invert(1)}
 .mono img{margin:0 -.11em 0 -.06em!important}
+.fun-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);align-items:start}
+.fun-card .zoomwrap{flex:none}
+@media (max-width: 900px){.fun-strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}.fun-card{scroll-snap-align:start}}
+.fun-dots{display:none}
+@media (max-width: 900px){.fun-dots{display:flex;justify-content:center;gap:8px;margin-top:-18px}.fun-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#CFC6B6;cursor:pointer;transition:background-color .2s,transform .2s}.fun-dots button.on{background:#121212;transform:scale(1.25)}}
+@media (min-width: 761px){#stay img[src="images/hero-signum-pool.jpg"]{height:420px!important;object-position:50% 30%!important}#stay .zoomwrap:has(> img[src="images/hero-signum-pool.jpg"]){height:420px!important}#stay img.m-hide{height:230px!important}#stay .zoomwrap:has(> img.m-hide){height:230px!important}}
 .zoomwrap{overflow:hidden;display:block;min-width:0}
 .zoomwrap > img{display:block;width:100%!important;height:100%!important;transition:transform 1s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .zoomwrap:hover > img{transform:scale(1.04)}
@@ -139,10 +148,8 @@ img{max-width:100%}
 </div>
 <div class="st-meta" style="display: flex; flex-direction: column; gap: 8px; text-align: right; padding-bottom: calc(0.1315 * clamp(56px, 9.2vw, 150px) - 2px); font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase;"><span>Wednesday, July 7, 2027</span><span style="color: #3A3A3A;">Malfa, Sicilia</span></div>
 </div>
-<div class="st-row" style="position: relative; z-index: 1; margin-top: calc(-1 * clamp(0px, 0.5vw, 8px)); display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: clamp(14px, 2vw, 28px); align-items: stretch;">
-<img src="images/couple-boat.jpg" alt="Catherine and Greg on a boat below white cliffs" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 70%; display: block;">
-<img src="images/couple-terrace.jpg" alt="Catherine and Greg on a terrace above the sea at dusk" style="width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 84% 45%; display: block;">
-<img src="images/couple-bar.jpg" alt="Catherine and Greg sharing gelato at a whitewashed bar" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 45% 40%; display: block;">
+<div class="st-row" style="position: relative; z-index: 1; margin-top: calc(-1 * clamp(0px, 0.5vw, 8px)); display: grid; grid-template-columns: 1fr;">
+<img src="images/couple-terrace.jpg" alt="Catherine and Greg on a terrace above the sea at dusk" style="width: 100%; height: clamp(440px, 46vw, 680px); object-fit: cover; object-position: 70% 38%; display: block;">
 </div>
 </header>
 
@@ -169,7 +176,7 @@ img{max-width:100%}
 <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 19px; color: #3A3A3A;">Kindly reply by January 7th</span>
 </div>
 </div>
-<img src="images/hero-signum-pool.jpg" alt="Hotel Signum: white arches, bougainvillea and the pool below the mountain at sunset" style="width: 100%; height: clamp(420px, 42vw, 620px); object-fit: cover; object-position: 30% 60%; display: block;">
+<div class="wel-pair" style="display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(10px, 1.4vw, 18px); align-content: start;"><img src="images/couple-boat.jpg" alt="Catherine and Greg on a boat below white cliffs, an Italian flag behind them" style="width: 100%; height: auto; display: block;"><img src="images/own-scooter.jpg" alt="Catherine and Greg on a scooter on a quiet island road" style="width: 100%; height: auto; display: block;"></div>
 </section>
 
 <section id="schedule" style="padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 56px) clamp(72px, 9vw, 120px);">
@@ -186,7 +193,7 @@ img{max-width:100%}
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2B2B2B;">Hotel Signum, V. Pastificio, 98050 Malfa ME, Italy</p>
 <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 14px; border-top: 1px solid #D6CFC2; max-width: 420px;"><span style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Attire</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.4;">Casual attire in the colors of the Italian flag—red, white, and green.</span></div>
 </div>
-<div class="vw-flag" style="position: relative; min-width: 0; "><img src="images/agave-sunset.jpg" alt="An agave silhouetted against a golden evening sea" style="width: 100%; height: 280px; object-fit: cover; object-position: 50% 70%;"></div>
+<div class="vw-flag" style="position: relative; min-width: 0; "><img src="images/own-salina-vineyard.jpg" alt="Rows of vines on a Salina hillside above the sea" style="width: 100%; height: 280px; object-fit: cover; object-position: 50% 70%;"></div>
 </article>
 
 <article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; padding: 40px 0; border-bottom: 1px solid #B9B1A3; align-items: start;">
@@ -196,7 +203,7 @@ img{max-width:100%}
 <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.1;">Boat Day with Lunch on Lipari</h3>
 <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 14px; border-top: 1px solid #D6CFC2; max-width: 420px;"><span style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Attire</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.4;">Pastel-colored boating attire—swimwear with a cover-up for lunch is ideal.</span></div>
 </div>
-<div class="vw-flag" style="position: relative; min-width: 0; "><img src="images/lipari-marina-corta.jpg" alt="Marina Corta, Lipari: pastel houses, a church spire and small boats on the water" style="width: 100%; height: 280px; object-fit: cover; object-position: 50% 55%;"></div>
+<div class="vw-flag" style="position: relative; min-width: 0; "><img src="images/own-boat-lunch.jpg" alt="Prawns and white wine on a boat below pale sea cliffs" style="width: 100%; height: 280px; object-fit: cover; object-position: 50% 62%;"></div>
 </article>
 
 <article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; padding: 40px 0; border-bottom: 1px solid #B9B1A3; color: #121212; align-items: start; position: relative; overflow: hidden; isolation: isolate;" class="wed-row">
@@ -207,7 +214,7 @@ img{max-width:100%}
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2B2B2B;">Hotel Signum</p>
 <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 14px; border-top: 1px solid #D6CFC2; max-width: 420px;"><span style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Attire</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.4;">Island-dressy attire in light, breathable fabrics. Pastel linens are encouraged.</span></div>
 </div>
-<img src="images/ape-hero.jpg" alt="A cream Ape decorated with wedding flowers drives toward the sea" style="width: 100%; height: 280px; object-fit: cover; object-position: 62% 60%;">
+<img src="images/own-bougainvillea-vineyard.jpg" alt="Bougainvillea and vineyard rows above the sea" style="width: 100%; height: 280px; object-fit: cover; object-position: 50% 45%;">
 </article>
 
 <article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; padding: 40px 0; border-bottom: 1px solid #B9B1A3; align-items: start;">
@@ -218,7 +225,7 @@ img{max-width:100%}
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2B2B2B;">If you're staying an extra day, join us for brunch by the pool.</p>
 <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 14px; border-top: 1px solid #D6CFC2; max-width: 420px;"><span style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Attire</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.4;">Pool attire</span></div>
 </div>
-<img src="images/pool-umbrellas-sea.jpg" alt="Loungers and white umbrellas around the Hotel Signum pool, the sea beyond" style="width: 100%; height: 280px; object-fit: cover; object-position: 50% 45%;">
+<img src="images/fun-snails.jpg" alt="Two snail sculptures kissing at the edge of a pool above the sea" style="width: 100%; height: 280px; object-fit: cover; object-position: 50% 78%;">
 </article>
 <div class="save-week" style="display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: clamp(64px, 8vw, 96px); text-align: center;">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #5E6440;">Save the week</p>
@@ -232,14 +239,14 @@ img{max-width:100%}
 <section id="stay" style="background: #E8E0D2; padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 56px);">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: center;">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
-<img src="images/signum-pool.jpg" alt="Hotel Signum's pool, umbrellas and ochre walls" style="grid-column: span 2; width: 100%; height: 290px; object-fit: cover; object-position: 50% 35%;">
-<img src="images/room-new.jpg" alt="A private room terrace with a bistro table under a lemon tree, doors open to the bedroom" style="width: 100%; height: 340px; object-fit: cover; object-position: 60% 50%;">
-<img src="images/signum-reading-room.jpg" alt="Hotel Signum reading room with botanical prints and a majolica tile floor" style="width: 100%; height: 340px; object-fit: cover; object-position: 50% 92%;">
+<img src="images/hero-signum-pool.jpg" alt="Hotel Signum: white arches, bougainvillea and the pool below the mountain at sunset" style="grid-column: span 2; width: 100%; height: 290px; object-fit: cover; object-position: 50% 55%;">
+<img class="m-hide" src="images/room-new.jpg" alt="A private room terrace with a bistro table under a lemon tree, doors open to the bedroom" style="width: 100%; height: 340px; object-fit: cover; object-position: 60% 50%;">
+<img class="m-hide" src="images/signum-terrace-sea.jpg" alt="A table and chairs on an ochre terrace above the sea at golden hour" style="width: 100%; height: 340px; object-fit: cover; object-position: 50% 62%;">
 </div>
 <div style="display: flex; flex-direction: column; gap: 46px;">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;">Where to Stay</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(44px, 5.5vw, 80px); line-height: 0.98;">Hotel Signum</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.8;">We've reserved all of Hotel Signum for the nights of July 5, 6 and 7, so the hotel and spa are ours alone from Monday afternoon until Thursday morning. Rates range from €300 to €525 per night, depending on room category, and the same rate is guaranteed if you'd like to arrive on July 4 or stay through July 8. We'd love for you to stay with us on property!</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.8;">We've reserved all of Hotel Signum for the nights of July 5, 6 and 7. The hotel and spa are exclusively ours from Monday afternoon until Thursday morning. Rates range from €300 to €525 per night, depending on room category, and the same rate is guaranteed if you'd like to arrive on July 4 or stay through July 8. We'd love for you to stay with us on property!</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.8;">Room categories are limited and will be reserved on a first-come, first-served basis, so we encourage you to book early to secure your preferred room.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.8;">To inquire or make a reservation, simply contact the hotel directly at <a href="mailto:info@hotelsignum.it">info@hotelsignum.it</a> and let them know your preferred dates and room category.</p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #121212; border-bottom: 1px solid #121212;">
@@ -250,17 +257,18 @@ img{max-width:100%}
 </div>
 </section>
 
+
 <section aria-label="Island life" style="padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 56px) 0; display: flex; flex-direction: column; gap: 20px;">
 <p style="margin: 0; font-family: 'Pinyon Script', cursive; font-size: 40px; line-height: 1;">la dolce vita</p>
 <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 300px 300px; gap: 12px;">
 <div style="position: relative; min-width: 0; grid-area: 1 / 1 / 2 / 4;"><img src="images/unsplash-ceramica-shop.jpg" alt="A ceramics shop doorway hung with painted plates and suns" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; display: block;"></div>
 <div style="position: relative; min-width: 0; grid-area: 1 / 4 / 2 / 7;"><img src="images/unsplash-volcanic-slope.jpg" alt="A volcanic slope dropping to the sea in golden light" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block;"></div>
-<div style="position: relative; min-width: 0; grid-area: 1 / 7 / 2 / 10;"><img src="images/unsplash-ceramic-plates.jpg" alt="Hand-painted Sicilian ceramic plates" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block;"></div>
-<div style="position: relative; min-width: 0; grid-area: 2 / 7 / 3 / 10;"><img src="images/unsplash-orange-tree.jpg" alt="Oranges on a branch against a blue sky" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block;"></div>
+<div class="m-hide" style="position: relative; min-width: 0; grid-area: 1 / 7 / 2 / 10;"><img src="images/unsplash-ceramic-plates.jpg" alt="Hand-painted Sicilian ceramic plates" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block;"></div>
+<div class="m-hide" style="position: relative; min-width: 0; grid-area: 2 / 7 / 3 / 10;"><img src="images/unsplash-orange-tree.jpg" alt="Oranges on a branch against a blue sky" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block;"></div>
 <div style="position: relative; min-width: 0; grid-area: 1 / 10 / 3 / 13;"><img src="images/unsplash-yellow-dome.jpg" alt="A yellow church dome with the moon in a blue sky" style="width: 100%; height: 100%; object-fit: cover; object-position: 85% 50%; display: block;"></div>
-<div style="position: relative; min-width: 0; grid-area: 2 / 1 / 3 / 3;"><img src="images/unsplash-blue-vespa.jpg" alt="A pale blue vintage Vespa in a cobbled alley" style="width: 100%; height: 100%; object-fit: cover; object-position: 28% 50%; display: block;"></div>
+<div class="m-hide" style="position: relative; min-width: 0; grid-area: 2 / 1 / 3 / 3;"><img src="images/unsplash-blue-vespa.jpg" alt="A pale blue vintage Vespa in a cobbled alley" style="width: 100%; height: 100%; object-fit: cover; object-position: 28% 50%; display: block;"></div>
 <div style="position: relative; min-width: 0; grid-area: 2 / 3 / 3 / 5;"><img src="images/unsplash-pool-arch.jpg" alt="A pool and white umbrellas seen through an ochre arch" style="width: 100%; height: 100%; object-fit: cover; object-position: 45% 55%; display: block;"></div>
-<div style="position: relative; min-width: 0; grid-area: 2 / 5 / 3 / 7;"><img src="images/unsplash-pasta-market.jpg" alt="Bags of Sicilian pasta at a market stall" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block;"></div>
+<div class="m-hide" style="position: relative; min-width: 0; grid-area: 2 / 5 / 3 / 7;"><img src="images/unsplash-pasta-market.jpg" alt="Bags of Sicilian pasta at a market stall" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block;"></div>
 </div>
 </section>
 
@@ -280,29 +288,20 @@ img{max-width:100%}
 
 
 <section id="travel" style="background: #FBFAF6; color: #121212;">
-<div style="padding: clamp(56px, 7vw, 100px) clamp(20px, 4vw, 56px) clamp(72px, 9vw, 120px); display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: stretch;">
-<div style="display: flex; flex-direction: column; gap: 22px;">
+<div style="padding: clamp(56px, 7vw, 100px) clamp(20px, 4vw, 56px) clamp(64px, 8vw, 110px); display: flex; flex-direction: column; gap: clamp(36px, 5vw, 64px);">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px 56px; align-items: end;">
+<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #5E6440;">Travel</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(44px, 6vw, 88px); line-height: 0.98;">Make a trip of it</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #2B2B2B;">Since you'll be traveling all the way to Sicily, we hope you'll consider extending your stay to explore more of the island before or after the wedding.</p>
-<div class="vw-flag" style="position: relative; min-width: 0; margin-top: 8px;"><img src="images/cliff-catamaran.jpg" alt="A catamaran below a sheer layered cliff on deep blue water" style="width: 100%; height: clamp(420px, 38vw, 560px); object-fit: cover; object-position: 50% 64%;"></div>
 </div>
-<div style="display: flex; flex-direction: column; justify-content: space-between; gap: 0; padding-top: clamp(133px, 10vw, 144px);" class="travel-details">
-<div style="display: flex; flex-direction: column; gap: 10px; padding: 26px 0; border-top: 1px solid #121212;">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Getting to Salina from Catania Airport</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.65;">It's about a 1 hour 45 minute drive to Milazzo, followed by a Liberty Lines hydrofoil to Salina that takes around 1 hour 40 minutes. A helicopter is also an option.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #2B2B2B; max-width: 560px;">Since you'll be traveling all the way to Sicily, we hope you'll consider extending your stay to explore more of the island before or after the wedding.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; padding: 26px 0; border-top: 1px solid #B9B1A3;">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Getting to Salina from Palermo Airport</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.65;">The port is about a 30-minute drive, and the direct Liberty Lines hydrofoil to Salina takes approximately 3 hours 15 minutes. A helicopter is not an option.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 14px; padding: 26px 0; border-top: 1px solid #B9B1A3; border-bottom: 1px solid #121212;">
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Suggested routes</p>
-<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; line-height: 1.3;">Taormina / Mount Etna → Salina</p>
-<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; line-height: 1.3;">Syracuse &amp; Ortigia → Noto → Salina</p>
-<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; line-height: 1.3;">Palermo → Mondello Beach → Cefalù → Salina</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">These routes work particularly well if you have at least 3–5 days before or after the wedding.</p>
-</div>
+<div class="fun-strip"><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-wine-tasting.jpg" alt="Catherine and Greg at a wine tasting table" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 50%; display: block;"></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-pergola.jpg" alt="Greg at a lunch table under a pergola" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 45% 55%; display: block;"></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-vineyard-path.jpg" alt="A path between cypresses and vines" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 55%; display: block;"></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-villa.jpg" alt="A dog asleep in a villa courtyard" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 55% 70%; display: block;"></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/own-wine-terrace.jpg" alt="A bottle of white wine and bread on a seaside terrace table" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 60%; display: block;"></figure><figure class="fun-card" style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0;"><img src="images/fun-granita.jpg" alt="Granita and brioche on a café table" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 55%; display: block;"></figure></div>
+<div class="fun-dots" aria-hidden="true"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px clamp(32px, 4vw, 56px);">
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid #121212; min-width: 0;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Getting to Salina from Catania Airport</p><p style="margin: 0; font-size: 16px; line-height: 1.65;">It&#39;s about a 1 hour 45 minute drive to Milazzo, followed by a Liberty Lines hydrofoil to Salina that takes around 1 hour 40 minutes. A helicopter is also an option.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid #121212; min-width: 0;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Getting to Salina from Palermo Airport</p><p style="margin: 0; font-size: 16px; line-height: 1.65;">The port is about a 30-minute drive, and the direct Liberty Lines hydrofoil to Salina takes approximately 3 hours 15 minutes. A helicopter is not an option.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid #121212; min-width: 0;"><p style="margin: 0; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #5E6440;">Suggested routes</p><p style="margin: 0; font-family: &#39;Cormorant Garamond&#39;, Georgia, serif; font-size: 22px; line-height: 1.35;">Taormina / Mount Etna → Salina<br>Syracuse &amp; Ortigia → Noto → Salina<br>Palermo → Mondello Beach → Cefalù → Salina</p><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #2B2B2B;">These routes work particularly well if you have at least 3–5 days before or after the wedding.</p></div>
 </div>
 </div>
 <div style="padding: 0 clamp(20px, 4vw, 56px) clamp(80px, 9vw, 130px);">
@@ -328,7 +327,6 @@ img{max-width:100%}
 </div>
 </section>
 
-<img src="images/golden-cliff.jpg" data-px="40" alt="Layered golden cliffs dropping into the sea at dusk" style="width: 100%; height: clamp(320px, 42vw, 620px); object-fit: cover; object-position: 50% 50%; display: block;">
 
 <section id="qa" style="padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 56px);">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; align-items: stretch;">
@@ -342,7 +340,7 @@ img{max-width:100%}
 <div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">Can I bring a date?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">Check your invitation to see if you have a plus one.</dd></div>
 <div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">Are kids welcome?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">We love your little ones, but all wedding events will be adults-only. Thank you for understanding!</dd></div>
 <div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">What's the dress code?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">See our Schedule for dress code info.</dd></div>
-<div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">What kind of shoes should I wear?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">Ladies, please skip the stilettos—seriously! There are lots of grassy and uneven areas, so opt for heels or sandals instead. We don't want anyone ruining their shoes or twisting an ankle.</dd></div>
+
 <div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">What's the weather like?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">Welcome to Sicily! You can expect warm, sunny days—usually between 82–93°F—and comfortable evenings. Light linen clothes are definitely recommended.</dd></div>
 <div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">Is the wedding indoors or outdoors?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">All activities will be outdoors.</dd></div>
 <div style="padding: 20px 0; border-top: 1px solid #121212;"><dt style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; margin-bottom: 8px;">Who can I reach out to if I have questions?</dt><dd style="margin: 0; font-size: 15px; line-height: 1.6; color: #2B2B2B;">If you have any questions, please reach out to Catherine at <a href="tel:+13102831947" style="color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;">+1 310-283-1947</a>.</dd></div>
@@ -358,6 +356,7 @@ img{max-width:100%}
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #5E6440;">Kindly reply by January 7th</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(72px, 9vw, 132px); line-height: 0.9;">RSVP</h2>
 <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.3; color: #2B2B2B;">We can’t wait to celebrate with you</p>
+<img src="images/own-shadows.jpg" alt="Catherine and Greg's shadows holding hands on a lamplit lane" style="width: 100%; max-width: 440px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; display: block; margin-top: 22px;">
 </div>
 <div style="flex: 1.3 1 420px; min-width: 0; background: #FBFAF6; border: 1px solid #E8E0D2; padding: clamp(28px, 4vw, 56px); box-shadow: 0 30px 60px -40px rgba(18,18,18,0.25);">
 <form id="rsvp-form" novalidate style="display: flex; flex-direction: column; gap: 28px;">
@@ -478,6 +477,17 @@ img{max-width:100%}
   close.addEventListener('click',function(){set(false)});
   menu.querySelectorAll('.site-menu-links a').forEach(function(a){a.addEventListener('click',function(){menu.hidden=true;open.setAttribute('aria-expanded',false);document.documentElement.style.overflow='';});});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)set(false)});
+})();
+</script>
+<script>
+(function(){
+  var strip=document.querySelector('.fun-strip'),dots=document.querySelector('.fun-dots');
+  if(!strip||!dots)return;
+  var cards=[].slice.call(strip.querySelectorAll('.fun-card'));
+  cards.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.tabIndex=-1;b.addEventListener('click',function(){strip.scrollTo({left:c.offsetLeft-strip.offsetLeft,behavior:'smooth'})});dots.appendChild(b)});
+  var btns=dots.children;
+  function update(){var max=strip.scrollWidth-strip.clientWidth;var i=max>0?Math.round(strip.scrollLeft/max*(cards.length-1)):0;for(var k=0;k<btns.length;k++)btns[k].className=k===i?'on':''}
+  strip.addEventListener('scroll',update,{passive:true});update();
 })();
 </script>
 </body>
